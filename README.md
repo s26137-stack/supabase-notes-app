@@ -51,7 +51,7 @@ Then open `http://localhost:5500`.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 4. The site URL is `https://s26137-stack.github.io/supabase-notes-app/`.
 
-After changing `supabase-config.js`, commit and push it so the public Pages site receives the configuration. The URL and publishable/anon key are public frontend values; RLS policies must remain enabled.
+After changing `supabase-config.js`, update the `v=` query on its script tag in `index.html` to a new unique value, then commit and push both files so browsers do not keep an older cached config. The URL and publishable/anon key are public frontend values; RLS policies must remain enabled.
 
 ## 4. Test with two separate browser sessions
 
