@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="A private notes app powered by Supabase.">
+  <title>Noted — Your private notes</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./supabase-config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Noted home">
+      <span class="brand-icon" aria-hidden="true">N</span>
+      <span>Noted</span>
+    </a>
+    <p class="header-note">A quiet place for your thoughts</p>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section id="auth-view" class="auth-card" aria-labelledby="auth-title">
+      <p class="eyebrow">Private notes, by design</p>
+      <h1 id="auth-title">Your thoughts, in one place.</h1>
+      <p class="intro-copy">Create an account or sign in to keep your notes private and available to you.</p>
+
+      <p id="setup-message" class="message message-error" role="alert" hidden></p>
+
+      <div class="auth-switch" aria-label="Choose account action">
+        <button id="register-mode" class="switch-button is-active" type="button" aria-pressed="true">Create account</button>
+        <button id="login-mode" class="switch-button" type="button" aria-pressed="false">Log in</button>
+      </div>
+
+      <form id="auth-form" class="form-stack">
+        <label for="auth-email">Email address</label>
+        <input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254">
+
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+
+        <div id="confirm-password-field" class="form-stack" hidden>
+          <label for="auth-password-confirm">Confirm password</label>
+          <input id="auth-password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128">
+        </div>
+
+        <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+        <button id="auth-submit" class="button button-primary" type="submit">Create account</button>
+      </form>
+    </section>
+
+    <section id="notes-view" class="notes-view" aria-labelledby="notes-title" hidden>
+      <header class="workspace-header">
+        <div>
+          <p class="eyebrow">Your private workspace</p>
+          <h1 id="notes-title">My notes</h1>
+          <p id="user-email" class="user-email"></p>
+        </div>
+        <button id="sign-out" class="button button-secondary" type="button">Log out</button>
+      </header>
+
+      <div class="notes-layout">
+        <form id="note-form" class="panel note-editor">
+          <p class="eyebrow">Capture a thought</p>
+          <h2 id="note-form-title">New note</h2>
+          <label for="note-title">Title</label>
+          <input id="note-title" name="title" type="text" required maxlength="120" placeholder="Give your note a title">
+
+          <label for="note-body">Note</label>
+          <textarea id="note-body" name="body" rows="8" maxlength="10000" placeholder="Write whatever you want to remember…"></textarea>
+
+          <p id="note-form-message" class="message" role="status" aria-live="polite"></p>
+          <div class="form-actions">
+            <button id="save-note" class="button button-primary" type="submit">Save note</button>
+            <button id="cancel-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+
+        <section class="panel notes-panel" aria-labelledby="saved-notes-title">
+          <div class="notes-panel-heading">
+            <div>
+              <p class="eyebrow">Only visible to you</p>
+              <h2 id="saved-notes-title">Saved notes</h2>
+            </div>
+          </div>
+          <p id="notes-message" class="message" role="status" aria-live="polite"></p>
+          <ul id="notes-list" class="notes-list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Private by default. Protected by Supabase row-level security.</p>
+  </footer>
+</body>
+</html>
